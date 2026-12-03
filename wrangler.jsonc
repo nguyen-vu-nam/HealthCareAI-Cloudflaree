@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "healthcareai-new",
+  "main": "backend/worker.py",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": [
+    "python_workers"
+  ],
+  "assets": {
+    "directory": "./frontend/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*",
+      "/admin/*",
+      "/__ops/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "healthcareai-new-db",
+      "database_id": "aa3aa06a-2c27-4ec8-baf1-4549854767bb",
+      "remote": true
+    }
+  ],
+  "vars": {
+    "DJANGO_DEBUG": "false",
+    "DJANGO_ALLOWED_HOSTS": ".workers.dev"
+  },
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  }
+}
